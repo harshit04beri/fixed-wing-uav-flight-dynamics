@@ -1,0 +1,8 @@
+quantity,scope,computed,published,absolute_error,relative_error_percent,absolute_tolerance,unit,within_printed_resolution_band
+phugoid.damping_ratio,modal_acceptance,0.11000942431059925,0.11,9.424310599248642e-06,0.008567555090226038,0.001,dimensionless,True
+phugoid.natural_frequency,modal_acceptance,0.036827548446519004,0.0368,2.7548446519004566e-05,0.07485990901903415,0.0001,rad/s,True
+short_period.damping_ratio,modal_acceptance,0.6370445960391867,0.637,4.4596039186717285e-05,0.007000948066988585,0.001,dimensionless,True
+short_period.natural_frequency,modal_acceptance,1.6358766026337,1.63,0.005876602633700045,0.3605277689386531,0.01,rad/s,True
+pitch_transfer.gain,supplementary_not_modal_acceptance,-2.0623898217781003,-2.07,0.007610178221899577,0.3676414599951487,0.01,1/s^2,True
+pitch_transfer.slow_inverse_time_s,supplementary_not_modal_acceptance,0.012410534692338325,0.0127,0.0002894653076616748,2.2792543910368095,0.0001,1/s,False
+pitch_transfer.fast_inverse_time_s,supplementary_not_modal_acceptance,0.9524076966974891,0.952,0.00040769669748919046,0.04282528334970488,0.001,1/s,True

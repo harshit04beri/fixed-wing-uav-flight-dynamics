@@ -51,6 +51,7 @@ dev = [
 
 [project.scripts]
 uav-dynamics = "fixed_wing_uav.cli:main"
+uav-vsp-aero = "fixed_wing_uav.openvsp.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/harshit04beri/fixed-wing-uav-flight-dynamics"

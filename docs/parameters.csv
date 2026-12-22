@@ -1,0 +1,61 @@
+parameter_key,value,unit,source,status
+schema_version,1,dimensionless,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.mass_kg,13.5,kg,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.reference_speed_m_s,25.0,m/s,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.air_density_kg_m3,1.225,kg/m^3,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.gravity_m_s2,9.80665,m/s^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.inertia.Ixx,0.8244,kg m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.inertia.Iyy,1.135,kg m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.inertia.Izz,1.759,kg m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.inertia.Ixz,0.1204,kg m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.wing.area_m2,0.55,m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.wing.span_m,2.9,m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.wing.mean_chord_m,0.19,m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.wing.sweep_quarter_chord_deg,0.0,deg,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.wing.dihedral_deg,0.0,deg,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.fuselage.side_area_m2,0.2,m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.fuselage.aerodynamic_center_z_m,-0.02,m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.fin.area_m2,0.1,m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.fin.moment_arm_m,0.8,m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.fin.aerodynamic_center_z_m,0.1,m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.fin.lift_curve_slope_per_rad,2.5,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.tail.area_m2,0.12,m^2,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.tail.moment_arm_m,0.9,m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.tail.lift_curve_slope_per_rad,3.5,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.propulsion.maximum_thrust_n,30.0,N,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.propulsion.thrust_speed_derivative_n_s_m,0.0,N s/m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.controls.elevator_deg,"[-25.0, 25.0]",deg,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.controls.aileron_deg,"[-20.0, 20.0]",deg,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.controls.rudder_deg,"[-25.0, 25.0]",deg,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aircraft.controls.throttle,"[0.0, 1.0]",dimensionless,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.speed_range_m_s,"[20.0, 30.0]",m/s,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.alpha_deg,"[-4.0, -2.0, 0.0, 2.0, 4.0, 6.0, 8.0, 10.0]",deg,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.CL,"[-0.05, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 0.95]",dimensionless,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.CD,"[0.035, 0.031, 0.03, 0.031, 0.034, 0.04, 0.05, 0.065]",dimensionless,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.Cm,"[0.06, 0.04, 0.02, 0.0, -0.02, -0.04, -0.06, -0.08]",dimensionless,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.CL_q,7.0,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.Cm_q,-18.0,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.CL_alpha_dot,2.5,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.Cm_alpha_dot,-7.0,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.CL_delta_e,0.3,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.CD_delta_e,0.0,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.Cm_delta_e,-1.1,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.CX_q,0.0,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.dCL_dV,0.0,s/m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.dCD_dV,0.0,s/m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.longitudinal_derivatives.dCm_dV,0.0,s/m,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.CY_beta,-0.4618,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cl_beta,-0.0157,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cn_beta,0.1254,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.CY_p,-0.5486,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cl_p,-0.4832,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cn_p,-0.0418,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.CY_r,0.1254,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cl_r,0.1046,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cn_r,-0.048,per nondimensional normalized rate,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.CY_delta_a,0.0,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cl_delta_a,0.12,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cn_delta_a,0.02,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.CY_delta_r,0.18,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cl_delta_r,0.02,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable
+aerodynamics.lateral_derivatives.Cn_delta_r,-0.1,1/rad,configs/illustrative_aircraft.toml,Illustrative; original external source and uncertainty unavailable

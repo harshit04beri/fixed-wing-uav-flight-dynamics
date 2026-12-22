@@ -1,0 +1,676 @@
+{
+  "aerodynamics": {
+    "alpha_range_rad": [
+      -0.06981317007977318,
+      0.17453292519943295
+    ],
+    "provenance": "Illustrative curves based on the original repository and provisional control derivatives; not wind-tunnel, CFD, or flight-test validated.",
+    "speed_range_m_s": [
+      20.0,
+      30.0
+    ]
+  },
+  "aircraft": {
+    "air_density_kg_m3": 1.225,
+    "mass_kg": 13.5,
+    "name": "Illustrative 13.5 kg fixed-wing UAV",
+    "provenance": "Example values inherited from the original repository; aerodynamic and flight-test provenance has not yet been supplied.",
+    "reference_speed_m_s": 25.0
+  },
+  "configuration_schema_version": 1,
+  "data_status": "illustrative; not flight validated",
+  "derivatives": {
+    "lateral": {
+      "L_delta_a": 90.79871991014582,
+      "L_delta_r": 9.841688426144673,
+      "Lp": -21.090699236697997,
+      "Lr": 4.396141697320278,
+      "Lv": -0.21296393008618603,
+      "N_delta_a": 13.15741024853983,
+      "N_delta_r": -34.03846188942137,
+      "Np": -2.28517608582913,
+      "Nr": -0.6654779929747805,
+      "Nv": 1.7265822656723275,
+      "Y_delta_a": 0.0,
+      "Y_delta_r": 2.807291666666667,
+      "Yp": -0.49624806712962966,
+      "Yr": 0.11343329861111112,
+      "Yv": -0.2880905092592593
+    },
+    "longitudinal": {
+      "M_delta_T": 0.0,
+      "M_delta_e": -38.7703056167401,
+      "Mq": -2.410808094713657,
+      "Mu": 0.0,
+      "Mw": -0.8077726844623845,
+      "Mw_dot": -0.03750145925110133,
+      "X_delta_T": 2.2222222222222223,
+      "X_delta_e": -0.0,
+      "Xq": 0.0,
+      "Xu": -0.0467843821104123,
+      "Xw": 0.2850353570918354,
+      "Z_delta_T": 0.0,
+      "Z_delta_e": -4.678819444444445,
+      "Zq": -0.4148553240740742,
+      "Zu": -0.7845319999999997,
+      "Zw": -2.7041582637593162,
+      "Zw_dot": -0.00592650462962963
+    }
+  },
+  "modal_analysis": {
+    "lateral": {
+      "characteristic_polynomial": [
+        1.0,
+        22.04426773893203,
+        73.21212403415211,
+        931.0737408511602,
+        -73.04559237568266
+      ],
+      "eigenvalues": [
+        {
+          "imag": 0.0,
+          "real": -20.689045816550603
+        },
+        {
+          "imag": 6.691196224228888,
+          "real": -0.7165928891388902
+        },
+        {
+          "imag": -6.691196224228888,
+          "real": -0.7165928891388902
+        },
+        {
+          "imag": 0.0,
+          "real": 0.07796385589635418
+        }
+      ],
+      "eigenvector_condition_number": 4.334126877030538,
+      "modes": [
+        {
+          "damped_frequency_rad_s": 6.691196224228888,
+          "damping_character": "underdamped",
+          "damping_ratio": 0.10648596533826062,
+          "dominant_state": "r",
+          "eigenvalues": [
+            {
+              "imag": 6.691196224228888,
+              "real": -0.7165928891388902
+            },
+            {
+              "imag": -6.691196224228888,
+              "real": -0.7165928891388902
+            }
+          ],
+          "identifier": "dutch_roll",
+          "name": "Dutch roll",
+          "natural_frequency_rad_s": 6.729458542847214,
+          "participation": {
+            "p": 0.01267860481496048,
+            "phi": 0.005784754932326862,
+            "r": 0.4958456902417915,
+            "v": 0.4856909500109212
+          },
+          "period_s": 0.9390227242818123,
+          "response_type": "oscillatory",
+          "settling_time_s": 5.581969986901055,
+          "stability": "stable",
+          "time_constant_s": 1.3954924967252638,
+          "time_to_double_s": null,
+          "time_to_half_s": 0.9672816895976752
+        },
+        {
+          "damped_frequency_rad_s": 0.0,
+          "damping_character": "aperiodic decay",
+          "damping_ratio": null,
+          "dominant_state": "p",
+          "eigenvalues": [
+            {
+              "imag": 0.0,
+              "real": -20.689045816550603
+            }
+          ],
+          "identifier": "roll_subsidence",
+          "name": "Roll subsidence",
+          "natural_frequency_rad_s": null,
+          "participation": {
+            "p": 0.9768995067421512,
+            "phi": 0.0005876908208753503,
+            "r": 0.018177742955720697,
+            "v": 0.004335059481252699
+          },
+          "period_s": null,
+          "response_type": "aperiodic",
+          "settling_time_s": 0.19333902759305227,
+          "stability": "stable",
+          "time_constant_s": 0.04833475689826307,
+          "time_to_double_s": null,
+          "time_to_half_s": 0.033503100467081416
+        },
+        {
+          "damped_frequency_rad_s": 0.0,
+          "damping_character": "aperiodic divergence",
+          "damping_ratio": null,
+          "dominant_state": "phi",
+          "eigenvalues": [
+            {
+              "imag": 0.0,
+              "real": 0.07796385589635418
+            }
+          ],
+          "identifier": "spiral",
+          "name": "Spiral",
+          "natural_frequency_rad_s": null,
+          "participation": {
+            "p": 0.0035754019966067843,
+            "phi": 0.9914457245311853,
+            "r": 0.002846934676841856,
+            "v": 0.0021319387953660164
+          },
+          "period_s": null,
+          "response_type": "aperiodic",
+          "settling_time_s": null,
+          "stability": "unstable",
+          "time_constant_s": 12.82645642013151,
+          "time_to_double_s": 8.890622104189164,
+          "time_to_half_s": null
+        }
+      ],
+      "spectral_abscissa": 0.07796385589635418,
+      "stability": "unstable",
+      "system_name": "Lateral-directional"
+    },
+    "longitudinal": {
+      "characteristic_polynomial": [
+        1.0,
+        6.06236583582915,
+        26.72674133566226,
+        2.0495767579462636,
+        6.17809027372553
+      ],
+      "eigenvalues": [
+        {
+          "imag": 4.151110080006526,
+          "real": -3.0191576952067622
+        },
+        {
+          "imag": -4.151110080006526,
+          "real": -3.0191576952067622
+        },
+        {
+          "imag": 0.48409138612830743,
+          "real": -0.012025222707812387
+        },
+        {
+          "imag": -0.48409138612830743,
+          "real": -0.012025222707812387
+        }
+      ],
+      "eigenvector_condition_number": 20.6961328454806,
+      "modes": [
+        {
+          "damped_frequency_rad_s": 0.48409138612830743,
+          "damping_character": "underdamped",
+          "damping_ratio": 0.02483315049811721,
+          "dominant_state": "theta",
+          "eigenvalues": [
+            {
+              "imag": 0.48409138612830743,
+              "real": -0.012025222707812387
+            },
+            {
+              "imag": -0.48409138612830743,
+              "real": -0.012025222707812387
+            }
+          ],
+          "identifier": "phugoid",
+          "name": "Phugoid",
+          "natural_frequency_rad_s": 0.48424072123769035,
+          "participation": {
+            "q": 0.024006571648271326,
+            "theta": 0.480898311053823,
+            "u": 0.4761382005797599,
+            "w": 0.018956916718145738
+          },
+          "period_s": 12.97933714010404,
+          "response_type": "oscillatory",
+          "settling_time_s": 332.6341721223452,
+          "stability": "stable",
+          "time_constant_s": 83.1585430305863,
+          "time_to_double_s": null,
+          "time_to_half_s": 57.64110964112379
+        },
+        {
+          "damped_frequency_rad_s": 4.151110080006526,
+          "damping_character": "underdamped",
+          "damping_ratio": 0.588193174118719,
+          "dominant_state": "w",
+          "eigenvalues": [
+            {
+              "imag": 4.151110080006526,
+              "real": -3.0191576952067622
+            },
+            {
+              "imag": -4.151110080006526,
+              "real": -3.0191576952067622
+            }
+          ],
+          "identifier": "short_period",
+          "name": "Short period",
+          "natural_frequency_rad_s": 5.132935620564317,
+          "participation": {
+            "q": 0.4938174074810622,
+            "theta": 0.004837687820193914,
+            "u": 0.002561941846054117,
+            "w": 0.4987829628526898
+          },
+          "period_s": 1.5136156801627647,
+          "response_type": "oscillatory",
+          "settling_time_s": 1.3248728300447608,
+          "stability": "stable",
+          "time_constant_s": 0.3312182075111902,
+          "time_to_double_s": null,
+          "time_to_half_s": 0.22958296668650036
+        }
+      ],
+      "spectral_abscissa": -0.012025222707812387,
+      "stability": "stable",
+      "system_name": "Longitudinal"
+    }
+  },
+  "models": {
+    "lateral": {
+      "A": [
+        [
+          -0.2880905092592593,
+          -0.49624806712962966,
+          -24.88656670138889,
+          9.80665
+        ],
+        [
+          -0.21296393008618603,
+          -21.090699236697997,
+          4.396141697320278,
+          0.0
+        ],
+        [
+          1.7265822656723275,
+          -2.28517608582913,
+          -0.6654779929747805,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "B": [
+        [
+          0.0,
+          2.807291666666667
+        ],
+        [
+          90.79871991014582,
+          9.841688426144673
+        ],
+        [
+          13.15741024853983,
+          -34.03846188942137
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "D": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "input_names": [
+        "aileron",
+        "rudder"
+      ],
+      "name": "Lateral-directional",
+      "output_names": [
+        "v",
+        "p",
+        "r",
+        "phi"
+      ],
+      "state_names": [
+        "v",
+        "p",
+        "r",
+        "phi"
+      ]
+    },
+    "longitudinal": {
+      "A": [
+        [
+          -0.0467843821104123,
+          0.2850353570918354,
+          0.0,
+          -9.80665
+        ],
+        [
+          -0.7799098606004572,
+          -2.688226477097306,
+          24.44029912998255,
+          -0.0
+        ],
+        [
+          0.029247757856840164,
+          -0.7069602687737881,
+          -3.327354976621425,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "B": [
+        [
+          -0.0,
+          2.2222222222222223
+        ],
+        [
+          -4.651253767458022,
+          0.0
+        ],
+        [
+          -38.59587681311324,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "D": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "input_names": [
+        "elevator",
+        "throttle"
+      ],
+      "name": "Longitudinal",
+      "output_names": [
+        "u",
+        "w",
+        "q",
+        "theta"
+      ],
+      "state_names": [
+        "u",
+        "w",
+        "q",
+        "theta"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "simulations": {
+    "lateral_initial": {
+      "duration_s": 15.0,
+      "name": "Lateral initial-condition response",
+      "sample_count": 1501,
+      "states": {
+        "p": {
+          "final": 0.022710918774642607,
+          "initial": 0.0,
+          "maximum": 0.028789031889955005,
+          "minimum": -0.007880471841089849,
+          "peak_absolute": 0.028789031889955005,
+          "unit": "rad/s"
+        },
+        "phi": {
+          "final": 0.29130667941414556,
+          "initial": 0.08726646259971647,
+          "maximum": 0.29130667941414556,
+          "minimum": 0.08723084598445166,
+          "peak_absolute": 0.29130667941414556,
+          "unit": "rad"
+        },
+        "r": {
+          "final": 0.11317752505361536,
+          "initial": 0.0,
+          "maximum": 0.14606178752387475,
+          "minimum": -0.04150469918102745,
+          "peak_absolute": 0.14606178752387475,
+          "unit": "rad/s"
+        },
+        "v": {
+          "final": 0.07880174067316674,
+          "initial": 0.5,
+          "maximum": 0.5115711114231568,
+          "minimum": -0.3216917964890391,
+          "peak_absolute": 0.5115711114231568,
+          "unit": "m/s"
+        }
+      }
+    },
+    "lateral_rudder_step": {
+      "duration_s": 15.0,
+      "name": "Lateral response to +1 deg rudder step",
+      "sample_count": 1501,
+      "states": {
+        "p": {
+          "final": 0.011648444063147327,
+          "initial": 0.0,
+          "maximum": 0.01512458900999126,
+          "minimum": -0.01138593196769614,
+          "peak_absolute": 0.01512458900999126,
+          "unit": "rad/s"
+        },
+        "phi": {
+          "final": 0.0963137883287291,
+          "initial": 0.0,
+          "maximum": 0.0963137883287291,
+          "minimum": -0.0027264908598762807,
+          "peak_absolute": 0.0963137883287291,
+          "unit": "rad"
+        },
+        "r": {
+          "final": 0.03521609129634403,
+          "initial": 0.0,
+          "maximum": 0.05383388616966112,
+          "minimum": -0.08152777735796018,
+          "peak_absolute": 0.08152777735796018,
+          "unit": "rad/s"
+        },
+        "v": {
+          "final": 0.3756779960294074,
+          "initial": 0.0,
+          "maximum": 0.5968535091573497,
+          "minimum": 0.0,
+          "peak_absolute": 0.5968535091573497,
+          "unit": "m/s"
+        }
+      }
+    },
+    "longitudinal_elevator_step": {
+      "duration_s": 30.0,
+      "name": "Longitudinal response to -1 deg elevator step",
+      "sample_count": 1501,
+      "states": {
+        "q": {
+          "final": 0.01281853742091386,
+          "initial": 0.0,
+          "maximum": 0.10351072542581068,
+          "minimum": -0.06230737453214457,
+          "peak_absolute": 0.10351072542581068,
+          "unit": "rad/s"
+        },
+        "theta": {
+          "final": 0.13186785899813502,
+          "initial": 0.0,
+          "maximum": 0.17133399816330788,
+          "minimum": -0.08604286270886935,
+          "peak_absolute": 0.17133399816330788,
+          "unit": "rad"
+        },
+        "u": {
+          "final": -2.423761942367248,
+          "initial": 0.0,
+          "maximum": 1.9558134818423947e-06,
+          "minimum": -5.369005956555331,
+          "peak_absolute": 5.369005956555331,
+          "unit": "m/s"
+        },
+        "w": {
+          "final": 0.8239367823759673,
+          "initial": 0.0,
+          "maximum": 1.027344486989563,
+          "minimum": 0.0,
+          "peak_absolute": 1.027344486989563,
+          "unit": "m/s"
+        }
+      }
+    },
+    "longitudinal_initial": {
+      "duration_s": 30.0,
+      "name": "Longitudinal initial-condition response",
+      "sample_count": 1501,
+      "states": {
+        "q": {
+          "final": -0.016628624193553796,
+          "initial": 0.0,
+          "maximum": 0.025836239600317817,
+          "minimum": -0.027933345695194546,
+          "peak_absolute": 0.027933345695194546,
+          "unit": "rad/s"
+        },
+        "theta": {
+          "final": 0.026530773364878246,
+          "initial": 0.03490658503988659,
+          "maximum": 0.059934390015485214,
+          "minimum": -0.05544285442288162,
+          "peak_absolute": 0.059934390015485214,
+          "unit": "rad"
+        },
+        "u": {
+          "final": -0.7315858287950343,
+          "initial": 1.0,
+          "maximum": 1.0721823734565328,
+          "minimum": -1.159200696158955,
+          "peak_absolute": 1.159200696158955,
+          "unit": "m/s"
+        },
+        "w": {
+          "final": 0.05623136513430857,
+          "initial": 0.0,
+          "maximum": 0.08502141796081457,
+          "minimum": -0.10535718410141327,
+          "peak_absolute": 0.10535718410141327,
+          "unit": "m/s"
+        }
+      }
+    }
+  },
+  "trim": {
+    "CD0": 0.03749694447439352,
+    "CL0": 0.6287900259740257,
+    "Cm0": 0.0,
+    "S": 0.55,
+    "V0": 25.0,
+    "alpha0": 0.09015756835896968,
+    "c_bar": 0.19,
+    "elevator0": -0.028778619619374304,
+    "gamma0": 0.0,
+    "pitch0": 0.09015756835896968,
+    "residual_forces": [
+      -2.842170943040401e-14,
+      8.881784197001252e-16
+    ],
+    "residual_pitch_moment": 0.0,
+    "rho": 1.225,
+    "solver_message": "`gtol` termination condition is satisfied.",
+    "throttle0": 0.2631621493710692,
+    "thrust0": 7.894864481132076
+  }
+}

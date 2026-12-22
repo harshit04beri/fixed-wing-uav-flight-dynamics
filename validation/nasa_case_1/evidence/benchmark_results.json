@@ -1,0 +1,335 @@
+{
+  "case_id": "nasa_case_1_b747_fc4_longitudinal",
+  "source": {
+    "title": "Aircraft Handling Qualities Data",
+    "authors": [
+      "Robert K. Heffley",
+      "Wayne F. Jewell"
+    ],
+    "report": "NASA CR-2144",
+    "publication_date": "1972-12",
+    "url": "https://ntrs.nasa.gov/api/citations/19730003312/downloads/19730003312.pdf",
+    "download_sha256": "f2976b2d9a3f62471de276c019f314af58b83c92ebd61f915779bea4d784349a",
+    "flight_condition": 4,
+    "condition_table": "IX-3, printed p. 229, PDF page 235 (one-based)",
+    "derivative_table": "IX-4, printed p. 230, PDF page 236",
+    "reference_table": "IX-5, printed p. 231, PDF page 237; bare airframe",
+    "equations": "Appendix C, p. C-1, PDF page 345",
+    "factor_notation": "Appendix A, p. A-11, PDF page 333",
+    "data_origin": "B-747 section p. 211: Boeing simulator description D6-30643; not a new flight experiment"
+  },
+  "modal_benchmark_pass": true,
+  "all_supplementary_factors_agree": false,
+  "comparisons": [
+    {
+      "quantity": "phugoid.damping_ratio",
+      "scope": "modal_acceptance",
+      "computed": 0.11000942431059925,
+      "published": 0.11,
+      "absolute_error": 9.424310599248642e-06,
+      "relative_error_percent": 0.008567555090226038,
+      "absolute_tolerance": 0.001,
+      "unit": "dimensionless",
+      "within_printed_resolution_band": true
+    },
+    {
+      "quantity": "phugoid.natural_frequency",
+      "scope": "modal_acceptance",
+      "computed": 0.036827548446519004,
+      "published": 0.0368,
+      "absolute_error": 2.7548446519004566e-05,
+      "relative_error_percent": 0.07485990901903415,
+      "absolute_tolerance": 0.0001,
+      "unit": "rad/s",
+      "within_printed_resolution_band": true
+    },
+    {
+      "quantity": "short_period.damping_ratio",
+      "scope": "modal_acceptance",
+      "computed": 0.6370445960391867,
+      "published": 0.637,
+      "absolute_error": 4.4596039186717285e-05,
+      "relative_error_percent": 0.007000948066988585,
+      "absolute_tolerance": 0.001,
+      "unit": "dimensionless",
+      "within_printed_resolution_band": true
+    },
+    {
+      "quantity": "short_period.natural_frequency",
+      "scope": "modal_acceptance",
+      "computed": 1.6358766026337,
+      "published": 1.63,
+      "absolute_error": 0.005876602633700045,
+      "relative_error_percent": 0.3605277689386531,
+      "absolute_tolerance": 0.01,
+      "unit": "rad/s",
+      "within_printed_resolution_band": true
+    },
+    {
+      "quantity": "pitch_transfer.gain",
+      "scope": "supplementary_not_modal_acceptance",
+      "computed": -2.0623898217781003,
+      "published": -2.07,
+      "absolute_error": 0.007610178221899577,
+      "relative_error_percent": 0.3676414599951487,
+      "absolute_tolerance": 0.01,
+      "unit": "1/s^2",
+      "within_printed_resolution_band": true
+    },
+    {
+      "quantity": "pitch_transfer.slow_inverse_time_s",
+      "scope": "supplementary_not_modal_acceptance",
+      "computed": 0.012410534692338325,
+      "published": 0.0127,
+      "absolute_error": 0.0002894653076616748,
+      "relative_error_percent": 2.2792543910368095,
+      "absolute_tolerance": 0.0001,
+      "unit": "1/s",
+      "within_printed_resolution_band": false
+    },
+    {
+      "quantity": "pitch_transfer.fast_inverse_time_s",
+      "scope": "supplementary_not_modal_acceptance",
+      "computed": 0.9524076966974891,
+      "published": 0.952,
+      "absolute_error": 0.00040769669748919046,
+      "relative_error_percent": 0.04282528334970488,
+      "absolute_tolerance": 0.001,
+      "unit": "1/s",
+      "within_printed_resolution_band": true
+    }
+  ],
+  "eigenvalue_comparison": {
+    "reference_basis": "Derived from rounded NASA damping/frequency factors, not directly printed poles",
+    "reference_real_imag": [
+      [
+        -0.004048,
+        0.03657668240833222
+      ],
+      [
+        -0.004048,
+        -0.03657668240833222
+      ],
+      [
+        -1.0383099999999998,
+        1.2565079959554573
+      ],
+      [
+        -1.0383099999999998,
+        -1.2565079959554573
+      ]
+    ],
+    "matched_computed_real_imag": [
+      [
+        -0.004051377403372259,
+        0.036604025266576204
+      ],
+      [
+        -0.004051377403372259,
+        -0.036604025266576204
+      ],
+      [
+        -1.0421263494947426,
+        1.2609777677394387
+      ],
+      [
+        -1.0421263494947426,
+        -1.2609777677394387
+      ]
+    ],
+    "absolute_errors_per_s": [
+      2.7550657895764775e-05,
+      2.7550657895764775e-05,
+      0.005877361930909129,
+      0.005877361930909129
+    ],
+    "absolute_tolerances_per_s": [
+      0.00013712944488327981,
+      0.00013712944488327981,
+      0.012129769552809186,
+      0.012129769552809186
+    ],
+    "pass": true
+  },
+  "descriptor_check": {
+    "max_A_component_error_SI": 2.842170943040401e-14,
+    "max_B_component_error_SI": 0.0,
+    "max_generalized_pole_error_per_s": 7.685341967943e-14,
+    "matrix_atol": 1e-12,
+    "matrix_rtol": 1e-12,
+    "pole_atol_per_s": 1e-10,
+    "pass": true
+  },
+  "model": {
+    "A_SI": [
+      [
+        -0.00777,
+        0.0345,
+        0.0,
+        -9.80665
+      ],
+      [
+        -0.12980323477902544,
+        -0.9920675800968373,
+        223.94494694550326,
+        -0.0
+      ],
+      [
+        -0.0005557902312020414,
+        -0.007099109552945937,
+        -1.0925178736993924,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "B_elevator_SI": [
+      [
+        0.0
+      ],
+      [
+        -10.17360667559493
+      ],
+      [
+        -2.062389821778098
+      ],
+      [
+        0.0
+      ]
+    ],
+    "state_order": [
+      "u",
+      "w",
+      "q",
+      "theta"
+    ],
+    "state_units": [
+      "m/s",
+      "m/s",
+      "rad/s",
+      "rad"
+    ]
+  },
+  "modal_analysis": {
+    "system_name": "NASA Test Case 1: B-747 bare-airframe longitudinal dynamics",
+    "eigenvalues": [
+      {
+        "real": -1.0421263494947426,
+        "imag": 1.2609777677394387
+      },
+      {
+        "real": -1.0421263494947426,
+        "imag": -1.2609777677394387
+      },
+      {
+        "real": -0.004051377403372259,
+        "imag": 0.036604025266576204
+      },
+      {
+        "real": -0.004051377403372259,
+        "imag": -0.036604025266576204
+      }
+    ],
+    "characteristic_polynomial": [
+      1.0,
+      2.0923554537962294,
+      2.6943367159441642,
+      0.024510525331324893,
+      0.0036294991645975084
+    ],
+    "spectral_abscissa": -0.004051377403372259,
+    "stability": "stable",
+    "eigenvector_condition_number": 309.8505073435024,
+    "modes": [
+      {
+        "identifier": "phugoid",
+        "name": "Phugoid",
+        "eigenvalues": [
+          {
+            "real": -0.004051377403372259,
+            "imag": 0.036604025266576204
+          },
+          {
+            "real": -0.004051377403372259,
+            "imag": -0.036604025266576204
+          }
+        ],
+        "stability": "stable",
+        "response_type": "oscillatory",
+        "damping_character": "underdamped",
+        "natural_frequency_rad_s": 0.036827548446519004,
+        "damped_frequency_rad_s": 0.036604025266576204,
+        "damping_ratio": 0.11000942431059925,
+        "period_s": 171.65285133044853,
+        "time_constant_s": 246.829633587734,
+        "settling_time_s": 987.318534350936,
+        "time_to_half_s": 171.0892645999822,
+        "time_to_double_s": null,
+        "dominant_state": "theta",
+        "participation": {
+          "u": 0.47705223786647855,
+          "w": 0.03366073467988917,
+          "q": 0.006611692990079344,
+          "theta": 0.48267533446355293
+        }
+      },
+      {
+        "identifier": "short_period",
+        "name": "Short period",
+        "eigenvalues": [
+          {
+            "real": -1.0421263494947426,
+            "imag": 1.2609777677394387
+          },
+          {
+            "real": -1.0421263494947426,
+            "imag": -1.2609777677394387
+          }
+        ],
+        "stability": "stable",
+        "response_type": "oscillatory",
+        "damping_character": "underdamped",
+        "natural_frequency_rad_s": 1.6358766026337,
+        "damped_frequency_rad_s": 1.2609777677394387,
+        "damping_ratio": 0.6370445960391867,
+        "period_s": 4.982788331346622,
+        "time_constant_s": 0.9595765431752428,
+        "settling_time_s": 3.838306172700971,
+        "time_to_half_s": 0.6651277754333781,
+        "time_to_double_s": null,
+        "dominant_state": "w",
+        "participation": {
+          "u": 0.0006823646878468661,
+          "w": 0.49914882601895855,
+          "q": 0.49911849502853545,
+          "theta": 0.001050314264659093
+        }
+      }
+    ]
+  },
+  "pitch_transfer_computed": {
+    "numerator": [
+      -2.0623898217781003,
+      -1.9898313002843282,
+      -0.02437721827547134
+    ],
+    "denominator": [
+      1.0,
+      2.0923554537962294,
+      2.6943367159441642,
+      0.024510525331324893,
+      0.0036294991645975084
+    ]
+  },
+  "limitations": [
+    "Published rounded dimensional derivatives; not a coefficient-conversion or trim benchmark",
+    "NASA aircraft reference is separate from the original illustrative UAV",
+    "No flight validation, controller or new experimental evidence",
+    "One printed-resolution band is an engineering agreement criterion, not a statistical bound",
+    "Outside printed-resolution band: pitch_transfer.slow_inverse_time_s; cause unresolved"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "longitudinal_initial": {
+    "check": "SciPy lsim/exponential versus adaptive DOP853",
+    "state_order": [
+      "u",
+      "w",
+      "q",
+      "theta"
+    ],
+    "units": [
+      "m/s",
+      "m/s",
+      "rad/s",
+      "rad"
+    ],
+    "maximum_absolute_error_by_state": [
+      1.9932833161817598e-11,
+      1.7508675065336377e-11,
+      1.1205529559799032e-11,
+      1.6932358293253458e-12
+    ],
+    "tolerance_by_state": [
+      1.2592006961534656e-08,
+      2.0535718410237567e-09,
+      1.2793334569588763e-09,
+      1.5993439001548503e-09
+    ],
+    "pass": true
+  },
+  "longitudinal_elevator_step": {
+    "check": "SciPy lsim/exponential versus adaptive DOP853",
+    "state_order": [
+      "u",
+      "w",
+      "q",
+      "theta"
+    ],
+    "units": [
+      "m/s",
+      "m/s",
+      "rad/s",
+      "rad"
+    ],
+    "maximum_absolute_error_by_state": [
+      7.215028574591997e-11,
+      1.0208944800638164e-10,
+      1.2381366765179536e-11,
+      3.718997332313734e-12
+    ],
+    "tolerance_by_state": [
+      5.469005956591447e-08,
+      1.1273444869912765e-08,
+      2.035107254261728e-09,
+      2.7133399816330377e-09
+    ],
+    "pass": true
+  },
+  "lateral_initial": {
+    "check": "SciPy lsim/exponential versus adaptive DOP853",
+    "state_order": [
+      "v",
+      "p",
+      "r",
+      "phi"
+    ],
+    "units": [
+      "m/s",
+      "rad/s",
+      "rad/s",
+      "rad"
+    ],
+    "maximum_absolute_error_by_state": [
+      6.189992962646329e-12,
+      2.287454947680345e-12,
+      1.3260607889531428e-12,
+      1.0222378499236129e-13
+    ],
+    "tolerance_by_state": [
+      6.115711114231768e-09,
+      1.2878903189021038e-09,
+      2.4606178752387796e-09,
+      3.913066794141376e-09
+    ],
+    "pass": true
+  },
+  "lateral_rudder_step": {
+    "check": "SciPy lsim/exponential versus adaptive DOP853",
+    "state_order": [
+      "v",
+      "p",
+      "r",
+      "phi"
+    ],
+    "units": [
+      "m/s",
+      "rad/s",
+      "rad/s",
+      "rad"
+    ],
+    "maximum_absolute_error_by_state": [
+      1.539912641845831e-11,
+      2.261900736155731e-12,
+      1.984183650716176e-12,
+      7.939135460155455e-14
+    ],
+    "tolerance_by_state": [
+      6.968535091590736e-09,
+      1.1512458900999441e-09,
+      1.815277773578972e-09,
+      1.963137883287183e-09
+    ],
+    "pass": true
+  },
+  "longitudinal_sampling": {
+    "check": "dt, dt/2, dt/4 aligned output-grid consistency (not RK convergence)",
+    "dt_s": 0.02,
+    "state_order": [
+      "u",
+      "w",
+      "q",
+      "theta"
+    ],
+    "maximum_absolute_errors_by_state": [
+      [
+        7.349676423018536e-14,
+        5.495603971894525e-15,
+        1.7694179454963432e-15,
+        3.885780586188048e-15
+      ],
+      [
+        1.8207657603852567e-14,
+        1.457167719820518e-15,
+        4.3368086899420177e-16,
+        1.124100812432971e-15
+      ]
+    ],
+    "absolute_tolerance_each_state_SI": 1e-09,
+    "zero_perturbation_maximum_absolute_state": 0.0,
+    "pass": true
+  },
+  "lateral_sampling": {
+    "check": "dt, dt/2, dt/4 aligned output-grid consistency (not RK convergence)",
+    "dt_s": 0.01,
+    "state_order": [
+      "v",
+      "p",
+      "r",
+      "phi"
+    ],
+    "maximum_absolute_errors_by_state": [
+      [
+        1.494637746901617e-14,
+        3.8267999880048365e-15,
+        1.9137469386976136e-14,
+        4.9904524956900786e-14
+      ],
+      [
+        2.245426067304379e-14,
+        5.904998712225051e-15,
+        2.949029909160572e-14,
+        7.521760991835436e-14
+      ]
+    ],
+    "absolute_tolerance_each_state_SI": 1e-09,
+    "zero_perturbation_maximum_absolute_state": 0.0,
+    "pass": true
+  },
+  "trim": {
+    "force_residuals_N": [
+      -2.842170943040401e-14,
+      8.881784197001252e-16
+    ],
+    "pitch_moment_residual_N_m": 0.0,
+    "maximum_qS_normalized_residual": 1.3498993718336596e-16,
+    "tolerance": 1e-08,
+    "pass": true
+  }
+}

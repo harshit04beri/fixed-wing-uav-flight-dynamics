@@ -1,0 +1,29 @@
+test_aerodynamic_lookup_refuses_extrapolation (test_phase1.PhaseOneTestCase.test_aerodynamic_lookup_refuses_extrapolation) ... ok
+test_in_envelope_but_untrimmable_condition_is_rejected (test_phase1.PhaseOneTestCase.test_in_envelope_but_untrimmable_condition_is_rejected) ... ok
+test_invalid_inertia_tensor_is_rejected (test_phase1.PhaseOneTestCase.test_invalid_inertia_tensor_is_rejected) ... ok
+test_lateral_derivatives_apply_cross_inertia (test_phase1.PhaseOneTestCase.test_lateral_derivatives_apply_cross_inertia) ... ok
+test_lateral_model_contains_control_matrix (test_phase1.PhaseOneTestCase.test_lateral_model_contains_control_matrix) ... ok
+test_longitudinal_matrix_uses_implicit_derivatives (test_phase1.PhaseOneTestCase.test_longitudinal_matrix_uses_implicit_derivatives) ... ok
+test_nonfinite_derivative_is_rejected (test_phase1.PhaseOneTestCase.test_nonfinite_derivative_is_rejected) ... ok
+test_out_of_envelope_speed_is_rejected (test_phase1.PhaseOneTestCase.test_out_of_envelope_speed_is_rejected) ... ok
+test_trim_satisfies_force_and_moment_equilibrium (test_phase1.PhaseOneTestCase.test_trim_satisfies_force_and_moment_equilibrium) ... ok
+test_trim_with_elevator_limits_excluding_zero (test_phase1.PhaseOneTestCase.test_trim_with_elevator_limits_excluding_zero) ... ok
+test_control_step_starts_at_requested_time (test_phase2.PhaseTwoTestCase.test_control_step_starts_at_requested_time) ... ok
+test_full_analysis_writes_machine_readable_artifacts (test_phase2.PhaseTwoTestCase.test_full_analysis_writes_machine_readable_artifacts) ... ok
+test_ideal_steps_match_integrator_at_and_between_samples (test_phase2.PhaseTwoTestCase.test_ideal_steps_match_integrator_at_and_between_samples) ... ok
+test_initial_condition_response_preserves_initial_state (test_phase2.PhaseTwoTestCase.test_initial_condition_response_preserves_initial_state) ... ok
+test_lateral_modes_detect_spiral_instability (test_phase2.PhaseTwoTestCase.test_lateral_modes_detect_spiral_instability) ... ok
+test_longitudinal_modes_are_classified_and_stable (test_phase2.PhaseTwoTestCase.test_longitudinal_modes_are_classified_and_stable) ... ok
+test_real_second_order_damping_categories (test_phase2.PhaseTwoTestCase.test_real_second_order_damping_categories) ... ok
+test_steps_at_initial_and_final_sample (test_phase2.PhaseTwoTestCase.test_steps_at_initial_and_final_sample) ... ok
+test_cli_accepts_configuration_and_writes_reports (test_phase3.PhaseThreeTestCase.test_cli_accepts_configuration_and_writes_reports) ... ok
+test_conflicting_plot_options_are_rejected (test_phase3.PhaseThreeTestCase.test_conflicting_plot_options_are_rejected) ... ok
+test_example_toml_reproduces_bundled_configuration (test_phase3.PhaseThreeTestCase.test_example_toml_reproduces_bundled_configuration) ... ok
+test_release_metadata_is_consistent_and_gpl (test_phase3.PhaseThreeTestCase.test_release_metadata_is_consistent_and_gpl) ... ok
+test_unknown_configuration_key_is_rejected (test_phase3.PhaseThreeTestCase.test_unknown_configuration_key_is_rejected) ... ok
+test_unsupported_configuration_schema_is_rejected (test_phase3.PhaseThreeTestCase.test_unsupported_configuration_schema_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.231s
+
+OK

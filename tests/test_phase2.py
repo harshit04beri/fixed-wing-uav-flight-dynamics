@@ -31,6 +31,7 @@ from fixed_wing_uav.simulation import (
     time_vector,
 )
 from fixed_wing_uav.stability_derivatives import compute_all_derivatives
+from fixed_wing_uav.state_space import StateSpaceModel
 from fixed_wing_uav.trim import solve_level_trim
 from fixed_wing_uav.workflow import run_analysis
 
@@ -155,6 +156,34 @@ class PhaseTwoTestCase(unittest.TestCase):
         self.assertTrue(np.all(inputs[time >= 0.5, elevator] == amplitude))
         self.assertTrue(np.all(inputs[:, throttle] == 0.0))
         self.assertTrue(np.allclose(result.inputs, inputs))
+
+    def test_ideal_steps_match_integrator_at_and_between_samples(self) -> None:
+        model = StateSpaceModel(
+            A=np.zeros((1, 1)), B=np.array([[1.0, 2.0]]),
+            C=np.array([[1.0]]), D=np.array([[0.5, 0.0]]),
+            state_names=("x",), input_names=("a", "b"),
+            output_names=("x",), name="integrator",
+        )
+        time = np.arange(5) * 0.1
+        result = simulate_step_response(model, time, {"a": (1.0, 0.2), "b": (1.0, 0.15)})
+        expected = np.maximum(time - 0.2, 0.0) + 2.0 * np.maximum(time - 0.15, 0.0)
+        np.testing.assert_allclose(result.states[:, 0], expected, atol=1e-12)
+        np.testing.assert_allclose(
+            result.outputs[:, 0], expected + 0.5 * (time >= 0.2), atol=1e-12
+        )
+
+    def test_steps_at_initial_and_final_sample(self) -> None:
+        model = StateSpaceModel(
+            A=np.zeros((1, 1)), B=np.ones((1, 1)), C=np.ones((1, 1)),
+            D=np.ones((1, 1)), state_names=("x",), input_names=("u",),
+            output_names=("x",), name="integrator",
+        )
+        time = np.array([0.0, 0.1, 0.2])
+        initial = simulate_step_response(model, time, {"u": (2.0, 0.0)}, initial_state=[3.0])
+        np.testing.assert_allclose(initial.states[:, 0], [3.0, 3.2, 3.4])
+        final = simulate_step_response(model, time, {"u": (2.0, 0.2)})
+        np.testing.assert_allclose(final.states[:, 0], [0.0, 0.0, 0.0])
+        np.testing.assert_allclose(final.outputs[:, 0], [0.0, 0.0, 2.0])
 
     def test_full_analysis_writes_machine_readable_artifacts(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

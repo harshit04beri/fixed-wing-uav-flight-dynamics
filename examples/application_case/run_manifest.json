@@ -1,0 +1,99 @@
+{
+  "scenario": "Bundled illustrative aircraft; four open-loop diagnostic responses",
+  "git_revision": "d700b7ecf2d24f64cf8c91948fddc813890d1065",
+  "working_tree_modified": true,
+  "git_status_before_run": [
+    "M README.md",
+    " M docs/analysis.md",
+    " M docs/design-scope.md",
+    " M docs/validation.md",
+    " M pyproject.toml",
+    " M src/fixed_wing_uav/simulation.py",
+    " M src/fixed_wing_uav/trim.py",
+    " M tests/test_phase1.py",
+    " M tests/test_phase2.py",
+    "?? docs/openvsp-integration.md",
+    "?? docs/remaining-roadmap.md",
+    "?? scripts/",
+    "?? src/fixed_wing_uav/openvsp/"
+  ],
+  "source_sha256": {
+    "configs/illustrative_aircraft.toml": "41e5fe38449bee9b85a8ae76fe692e62b2a9bae331976b2bc2ab15aa1a67784a",
+    "pyproject.toml": "aab9d3ca6f9a6426a40624f759b7d635ee8b467bc79156549c0c47c4c5bfc2fc",
+    "scripts/application_evidence.py": "e85c94c416ec1dcb3937c7890e11b034b63149462ac77850e12d783f2c0860cd",
+    "src/fixed_wing_uav/__init__.py": "a666777c3f6d20c59590ab07299696b4ec99a5042e0bcb8c0965071d9ed89dcb",
+    "src/fixed_wing_uav/__main__.py": "2f23ed4fa58eae9cd8fb6e40b069202609d8d0d9e17bfea4f7878ac4ec55ef91",
+    "src/fixed_wing_uav/aerodynamic_data.py": "82b599cb11a1d516d6b5b674f18b33e53548005f26df6e2df384f16432a60c76",
+    "src/fixed_wing_uav/aircraft_parameters.py": "efef8a7bb6d6c79b81524a6f64f38ef31c56c77820d6a4d37d3b1f90af168ed1",
+    "src/fixed_wing_uav/cli.py": "cb8859d9e8fa8e2027f962353ebc06a49d98c63fbbcb116d9b02ab709d680058",
+    "src/fixed_wing_uav/configuration.py": "2fb48f7d0aeb85e26478c83661e4320e600ca9020dc4ce71ee5cd6687b9f4ff1",
+    "src/fixed_wing_uav/eigen_analysis.py": "f072b4d463aca0ba57aec97e375f63a413195932ae56e1c8a131a30e5f56aacc",
+    "src/fixed_wing_uav/lateral_derivatives.py": "cb5b8c257bb23394f174b49da6156a3da751509b3328527210fd9f41acdd709c",
+    "src/fixed_wing_uav/lateral_model.py": "2d9600ab9402c12ffb9928ce4e828a5b2dfc4ef541125255b232cf091ddfb382",
+    "src/fixed_wing_uav/longitudinal_model.py": "c295b28550bb24f4d0d3df305e62559d7e151a837cbc8f6ee204ffe08ecf9e73",
+    "src/fixed_wing_uav/openvsp/__init__.py": "cc413f52b770886fdf6f277edfe997fe0fd99decebe8dc5373c6743ca62b4345",
+    "src/fixed_wing_uav/openvsp/cli.py": "42940deae33b2ce5e9ccf60bc140fec4963cd5fb38b9caf096bee4c347bb734b",
+    "src/fixed_wing_uav/openvsp/integration.py": "be0932a368565dfe04e5ed8c82acf477e8be354843eb49162873890e9f35830d",
+    "src/fixed_wing_uav/openvsp/polar.py": "3eb069a79456e8b75c1ef043404b223c68328d964ee8eac83f9f6fdba9000b4b",
+    "src/fixed_wing_uav/openvsp/runner.py": "95b4aaa42c9262aec1a940b6b8871eb9f31fb3b54cf110b6ecd3171084e633d2",
+    "src/fixed_wing_uav/reporting.py": "f79315893088e09cd07e793e11d6ed5f3d86f268ef635d558d009aa7069c4375",
+    "src/fixed_wing_uav/simulation.py": "753eef18aef0c458a3f99fab7c649d9cafb47fbef90665082fc31c5093b7c3b9",
+    "src/fixed_wing_uav/stability_derivatives.py": "1d5144832b829320385258742735d8cedd26312791bcc4fc7b833ddc0d124927",
+    "src/fixed_wing_uav/state_space.py": "b61b54a6751593614254132e3ec4ef622f447520ac351b72affe9618c7638e56",
+    "src/fixed_wing_uav/trim.py": "b047b86378377704dd5477c66445670b1f9cec1763e4b9a8d7fe538bb1b0efa2",
+    "src/fixed_wing_uav/workflow.py": "5f2bdb449ce44ce7482fc35d5a2ba061f561b0605d4d090f2a305a6277cfcdb3"
+  },
+  "command": "PYTHONPATH=src MPLBACKEND=Agg python3 scripts/application_evidence.py --output-dir examples/application_case",
+  "working_directory": "repository root",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "matplotlib": "3.6.3"
+  },
+  "elapsed_seconds": 4.212291509998977,
+  "random_seed": null,
+  "stochastic_inputs": false,
+  "settings": {
+    "longitudinal": {
+      "duration_s": 30,
+      "dt_s": 0.02,
+      "initial_state_SI": [
+        1,
+        0,
+        0,
+        0.03490658503988659
+      ],
+      "step": "-1 deg elevator at 1 s, zero initial perturbation"
+    },
+    "lateral": {
+      "duration_s": 15,
+      "dt_s": 0.01,
+      "initial_state_SI": [
+        0.5,
+        0,
+        0,
+        0.08726646259971647
+      ],
+      "step": "+1 deg rudder at 1 s, zero initial perturbation"
+    }
+  },
+  "limitations": [
+    "Illustrative inputs; no physical validation",
+    "No controller or actuator dynamics",
+    "Modal names are heuristic",
+    "Shared matrices limit independence of solver check",
+    "Growing lateral response may leave small-perturbation validity"
+  ],
+  "artifact_sha256": {
+    "analysis_summary.json": "625b04d732cdadd0d3f4155c5d0f7da00a949a3acd927d82f3d55fdbb36ef086",
+    "representative_response.png": "352f0302f02f927c64560d2c2d629b864bcae60d298f567cfb95d70fda71737b",
+    "tables/lateral_initial.csv": "2e094bef94deaf55a1423de4acba53c307cbb9520dca0baedcddb066708bac26",
+    "tables/lateral_rudder_step.csv": "48a5d25556f771b3e2aae4731ad03d3fddaaef259798273cd08d18247e44d33c",
+    "tables/longitudinal_elevator_step.csv": "71740ad5350c90fca51bfb3e738a7bfd768bff5641342f38a5470c0a69e3a3c6",
+    "tables/longitudinal_initial.csv": "9d2fb04818a24b70e10546a066f7df0a3a0f61908fde91ab2037dce04bf9487d",
+    "tables/modal_summary.csv": "c8c6d61ff07c72ea0e8b4c8bddfbd8baabc35621746c99722a7455519345809a",
+    "verification.json": "6f899ee24cdde11fb62f61d42b6a1424c4e21358e5da7b65e1a7edc3cab19846"
+  }
+}

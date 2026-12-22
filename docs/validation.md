@@ -1,11 +1,27 @@
 # Validation status
 
+## Separate reference benchmark added 12 December 2026
+
+[NASA Test Case 1](../validation/nasa_case_1/README.md) reproduces four published
+B-747 longitudinal modal quantities within 0.361% under stated printed-resolution
+criteria, with independent descriptor-equation assembly checks. Seven new tests
+bring the complete suite to 31 passing tests. A supplementary slow pitch-transfer
+zero differs by 2.279% and is explicitly unresolved. This is a scoped numerical
+benchmark, not physical validation of the original UAV; its data and results
+remain unchanged. The original verification record below is retained.
+
+For the 10 December 2026 inspected working-tree run, exact commands, saved
+results, additional numerical checks and environment limitations, see
+[verification_report.md](verification_report.md). The package has numerical
+verification evidence; it has no physical aircraft-validation dataset.
+
 ## Automated checks
 
 The standard-library test suite currently verifies:
 
 - lift, axial-force, and pitch-moment equilibrium at trim;
 - normalized trim residual tolerance;
+- convergence with valid elevator limits that exclude zero;
 - rejection of aerodynamic lookup and speed-envelope extrapolation;
 - rejection of in-envelope conditions that cannot satisfy trim constraints;
 - rejection of non-finite aerodynamic derivatives;
@@ -23,6 +39,7 @@ Phase 2 checks additionally verify:
 - stable, unstable, critically damped, and overdamped classifications;
 - half-amplitude and doubling-time calculations;
 - named initial-condition and control-step construction;
+- analytical integrator responses for steps at and between samples;
 - time-response dimensions, finite results, and immutable result arrays; and
 - JSON and CSV artifact schemas from the complete command-line workflow.
 

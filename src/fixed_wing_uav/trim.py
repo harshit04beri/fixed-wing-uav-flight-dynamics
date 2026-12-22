@@ -138,12 +138,13 @@ def solve_level_trim(
         return residuals / np.array([force_scale, force_scale, moment_scale])
 
     alpha_guess = float(np.clip(np.deg2rad(5.0), aerodynamics.alpha[0], aerodynamics.alpha[-1]))
-    _, drag_guess, _ = aerodynamics.coefficients(alpha_guess)
+    elevator_guess = float(np.clip(0.0, *elevator_limits))
+    _, drag_guess, _ = aerodynamics.coefficients(alpha_guess, elevator_guess)
     throttle_guess = np.clip(
         qbar * aircraft.S * drag_guess / aircraft.propulsion.maximum_thrust,
         *throttle_limits,
     )
-    initial_guess = np.array([alpha_guess, 0.0, throttle_guess], dtype=float)
+    initial_guess = np.array([alpha_guess, elevator_guess, throttle_guess], dtype=float)
     lower_bounds = np.array(
         [aerodynamics.alpha[0], elevator_limits[0], throttle_limits[0]], dtype=float
     )

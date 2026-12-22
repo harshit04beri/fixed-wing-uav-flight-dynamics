@@ -43,6 +43,18 @@ implemented or technically verified.
 - GPL-3.0-or-later licensing, citation metadata, changelog, and release process
 - Contribution, conduct, security, issue, and pull-request guidance
 
+## OpenVSP integration Phase 1 implemented
+
+- Optional `fixed_wing_uav.openvsp` subpackage separated from the flight-dynamics
+  equations
+- A VSPAERO steady alpha sweep for an existing `.vsp3` model
+- Explicit import of `Alpha`, `CLtot`, `CDtot`, and `CMytot` into the static
+  `alpha`, `CL`, `CD`, and `Cm` curves used by trim and linearization
+- A separate `uav-vsp-aero` command that writes the imported polar alongside
+  normal analysis artifacts
+- Retention and provenance reporting of baseline dynamic, lateral, and control
+  derivatives, which Phase 1 does not infer
+
 ## Deliberately not claimed yet
 
 - General nonlinear 12-state or 6-DoF equations of motion

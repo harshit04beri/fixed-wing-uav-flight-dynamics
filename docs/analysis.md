@@ -77,7 +77,9 @@ poorly conditioned modal decompositions.
 The simulation module uses the exact continuous-time LTI representation
 provided by SciPy for evenly spaced requested samples. Inputs and initial
 conditions are constructed by state or input name, preventing silent ordering
-errors. The bundled workflow evaluates:
+errors. General sampled inputs are linearly interpolated. The step-response
+function instead applies ideal discontinuous steps at their specified times,
+including times between output samples. The bundled workflow evaluates:
 
 - a longitudinal initial perturbation and elevator step;
 - a lateral initial perturbation and rudder step; and

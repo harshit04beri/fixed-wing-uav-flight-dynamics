@@ -56,6 +56,18 @@ class PhaseOneTestCase(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             solve_level_trim(self.aircraft, self.aerodynamics, speed=20.0)
 
+    def test_trim_with_elevator_limits_excluding_zero(self) -> None:
+        limits = tuple(np.deg2rad([-10.0, -1.0]))
+        aircraft = replace(
+            self.aircraft,
+            controls=replace(self.aircraft.controls, elevator=limits),
+        )
+        trim = solve_level_trim(aircraft, self.aerodynamics)
+        self.assertGreaterEqual(trim.elevator0, limits[0])
+        self.assertLessEqual(trim.elevator0, limits[1])
+        self.assertAlmostEqual(trim.elevator0, self.trim.elevator0, places=8)
+        self.assertLess(trim.maximum_normalized_residual, 1e-8)
+
     def test_nonfinite_derivative_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             replace(self.aerodynamics.longitudinal, CL_q=np.nan)

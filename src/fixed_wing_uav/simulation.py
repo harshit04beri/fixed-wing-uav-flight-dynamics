@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
+from scipy.linalg import expm
 from scipy.signal import StateSpace, lsim
 
 from .state_space import StateSpaceModel
@@ -145,7 +146,10 @@ def simulate_response(
     initial_state: ArrayLike | None = None,
     name: str = "Linear response",
 ) -> SimulationResult:
-    """Simulate a continuous-time LTI model with optional inputs and x(0)."""
+    """Simulate an LTI model using linearly interpolated sampled inputs.
+
+    For discontinuous steps, use :func:`simulate_step_response` instead.
+    """
 
     time_array = _validate_time(time)
     if inputs is None:
@@ -220,10 +224,40 @@ def simulate_step_response(
     initial_state: ArrayLike | None = None,
     name: str = "Control-step response",
 ) -> SimulationResult:
-    return simulate_response(
-        model,
-        time,
-        inputs=step_inputs(model, time, commands),
-        initial_state=initial_state,
+    """Simulate ideal steps at their exact start times, including between samples."""
+    time_array = _validate_time(time)
+    inputs = step_inputs(model, time_array, commands)
+    unforced = simulate_response(model, time_array, initial_state=initial_state, name=name)
+    states = unforced.states.copy()
+    state_count = len(model.state_names)
+    system = StateSpace(model.A, model.B, model.C, model.D)
+
+    for input_name, (amplitude, start_time) in commands.items():
+        first = int(np.searchsorted(time_array, start_time, side="left"))
+        input_index = model.input_names.index(input_name)
+        # An augmented exponential gives the exact state at the first sample
+        # after the step, even when the start time falls between samples.
+        augmented = np.zeros((state_count + 1, state_count + 1))
+        augmented[:state_count, :state_count] = model.A
+        augmented[:state_count, state_count] = model.B[:, input_index] * amplitude
+        first_state = expm(augmented * (time_array[first] - start_time))[:state_count, -1]
+        states[first] += first_state
+        if first + 1 < time_array.size:
+            local_time = time_array[first:] - time_array[first]
+            local_inputs = np.zeros((local_time.size, len(model.input_names)))
+            local_inputs[:, input_index] = amplitude
+            _, _, contribution = lsim(system, U=local_inputs, T=local_time, X0=first_state)
+            contribution = np.asarray(contribution).reshape(local_time.size, state_count)
+            states[first + 1 :] += contribution[1:]
+
+    outputs = states @ model.C.T + inputs @ model.D.T
+    return SimulationResult(
         name=name,
+        time=time_array,
+        inputs=inputs,
+        states=states,
+        outputs=outputs,
+        state_names=model.state_names,
+        input_names=model.input_names,
+        output_names=model.output_names,
     )

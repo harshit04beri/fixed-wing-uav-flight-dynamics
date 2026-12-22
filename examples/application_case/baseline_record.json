@@ -1,0 +1,270 @@
+{
+  "command": "PYTHONPATH=src MPLBACKEND=Agg python3 -m fixed_wing_uav --config configs/illustrative_aircraft.toml --output-dir results/polish-baseline",
+  "elapsed_seconds": 28.06,
+  "revision": "d700b7ecf2d24f64cf8c91948fddc813890d1065",
+  "initial_status": [
+    " M README.md",
+    " M docs/analysis.md",
+    " M docs/design-scope.md",
+    " M docs/validation.md",
+    " M pyproject.toml",
+    " M src/fixed_wing_uav/simulation.py",
+    " M src/fixed_wing_uav/trim.py",
+    " M tests/test_phase1.py",
+    " M tests/test_phase2.py",
+    "?? docs/openvsp-integration.md",
+    "?? docs/remaining-roadmap.md",
+    "?? src/fixed_wing_uav/openvsp/"
+  ],
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "matplotlib": "3.6.3"
+    }
+  },
+  "trim": {
+    "CD0": 0.03749694447439352,
+    "CL0": 0.6287900259740257,
+    "Cm0": 0.0,
+    "S": 0.55,
+    "V0": 25.0,
+    "alpha0": 0.09015756835896968,
+    "c_bar": 0.19,
+    "elevator0": -0.028778619619374304,
+    "gamma0": 0.0,
+    "pitch0": 0.09015756835896968,
+    "residual_forces": [
+      -2.842170943040401e-14,
+      8.881784197001252e-16
+    ],
+    "residual_pitch_moment": 0.0,
+    "rho": 1.225,
+    "solver_message": "`gtol` termination condition is satisfied.",
+    "throttle0": 0.2631621493710692,
+    "thrust0": 7.894864481132076
+  },
+  "modal_analysis": {
+    "lateral": {
+      "characteristic_polynomial": [
+        1.0,
+        22.04426773893203,
+        73.21212403415211,
+        931.0737408511602,
+        -73.04559237568266
+      ],
+      "eigenvalues": [
+        {
+          "imag": 0.0,
+          "real": -20.689045816550603
+        },
+        {
+          "imag": 6.691196224228888,
+          "real": -0.7165928891388902
+        },
+        {
+          "imag": -6.691196224228888,
+          "real": -0.7165928891388902
+        },
+        {
+          "imag": 0.0,
+          "real": 0.07796385589635418
+        }
+      ],
+      "eigenvector_condition_number": 4.334126877030538,
+      "modes": [
+        {
+          "damped_frequency_rad_s": 6.691196224228888,
+          "damping_character": "underdamped",
+          "damping_ratio": 0.10648596533826062,
+          "dominant_state": "r",
+          "eigenvalues": [
+            {
+              "imag": 6.691196224228888,
+              "real": -0.7165928891388902
+            },
+            {
+              "imag": -6.691196224228888,
+              "real": -0.7165928891388902
+            }
+          ],
+          "identifier": "dutch_roll",
+          "name": "Dutch roll",
+          "natural_frequency_rad_s": 6.729458542847214,
+          "participation": {
+            "p": 0.01267860481496048,
+            "phi": 0.005784754932326862,
+            "r": 0.4958456902417915,
+            "v": 0.4856909500109212
+          },
+          "period_s": 0.9390227242818123,
+          "response_type": "oscillatory",
+          "settling_time_s": 5.581969986901055,
+          "stability": "stable",
+          "time_constant_s": 1.3954924967252638,
+          "time_to_double_s": null,
+          "time_to_half_s": 0.9672816895976752
+        },
+        {
+          "damped_frequency_rad_s": 0.0,
+          "damping_character": "aperiodic decay",
+          "damping_ratio": null,
+          "dominant_state": "p",
+          "eigenvalues": [
+            {
+              "imag": 0.0,
+              "real": -20.689045816550603
+            }
+          ],
+          "identifier": "roll_subsidence",
+          "name": "Roll subsidence",
+          "natural_frequency_rad_s": null,
+          "participation": {
+            "p": 0.9768995067421512,
+            "phi": 0.0005876908208753503,
+            "r": 0.018177742955720697,
+            "v": 0.004335059481252699
+          },
+          "period_s": null,
+          "response_type": "aperiodic",
+          "settling_time_s": 0.19333902759305227,
+          "stability": "stable",
+          "time_constant_s": 0.04833475689826307,
+          "time_to_double_s": null,
+          "time_to_half_s": 0.033503100467081416
+        },
+        {
+          "damped_frequency_rad_s": 0.0,
+          "damping_character": "aperiodic divergence",
+          "damping_ratio": null,
+          "dominant_state": "phi",
+          "eigenvalues": [
+            {
+              "imag": 0.0,
+              "real": 0.07796385589635418
+            }
+          ],
+          "identifier": "spiral",
+          "name": "Spiral",
+          "natural_frequency_rad_s": null,
+          "participation": {
+            "p": 0.0035754019966067843,
+            "phi": 0.9914457245311853,
+            "r": 0.002846934676841856,
+            "v": 0.0021319387953660164
+          },
+          "period_s": null,
+          "response_type": "aperiodic",
+          "settling_time_s": null,
+          "stability": "unstable",
+          "time_constant_s": 12.82645642013151,
+          "time_to_double_s": 8.890622104189164,
+          "time_to_half_s": null
+        }
+      ],
+      "spectral_abscissa": 0.07796385589635418,
+      "stability": "unstable",
+      "system_name": "Lateral-directional"
+    },
+    "longitudinal": {
+      "characteristic_polynomial": [
+        1.0,
+        6.06236583582915,
+        26.72674133566226,
+        2.0495767579462636,
+        6.17809027372553
+      ],
+      "eigenvalues": [
+        {
+          "imag": 4.151110080006526,
+          "real": -3.0191576952067622
+        },
+        {
+          "imag": -4.151110080006526,
+          "real": -3.0191576952067622
+        },
+        {
+          "imag": 0.48409138612830743,
+          "real": -0.012025222707812387
+        },
+        {
+          "imag": -0.48409138612830743,
+          "real": -0.012025222707812387
+        }
+      ],
+      "eigenvector_condition_number": 20.6961328454806,
+      "modes": [
+        {
+          "damped_frequency_rad_s": 0.48409138612830743,
+          "damping_character": "underdamped",
+          "damping_ratio": 0.02483315049811721,
+          "dominant_state": "theta",
+          "eigenvalues": [
+            {
+              "imag": 0.48409138612830743,
+              "real": -0.012025222707812387
+            },
+            {
+              "imag": -0.48409138612830743,
+              "real": -0.012025222707812387
+            }
+          ],
+          "identifier": "phugoid",
+          "name": "Phugoid",
+          "natural_frequency_rad_s": 0.48424072123769035,
+          "participation": {
+            "q": 0.024006571648271326,
+            "theta": 0.480898311053823,
+            "u": 0.4761382005797599,
+            "w": 0.018956916718145738
+          },
+          "period_s": 12.97933714010404,
+          "response_type": "oscillatory",
+          "settling_time_s": 332.6341721223452,
+          "stability": "stable",
+          "time_constant_s": 83.1585430305863,
+          "time_to_double_s": null,
+          "time_to_half_s": 57.64110964112379
+        },
+        {
+          "damped_frequency_rad_s": 4.151110080006526,
+          "damping_character": "underdamped",
+          "damping_ratio": 0.588193174118719,
+          "dominant_state": "w",
+          "eigenvalues": [
+            {
+              "imag": 4.151110080006526,
+              "real": -3.0191576952067622
+            },
+            {
+              "imag": -4.151110080006526,
+              "real": -3.0191576952067622
+            }
+          ],
+          "identifier": "short_period",
+          "name": "Short period",
+          "natural_frequency_rad_s": 5.132935620564317,
+          "participation": {
+            "q": 0.4938174074810622,
+            "theta": 0.004837687820193914,
+            "u": 0.002561941846054117,
+            "w": 0.4987829628526898
+          },
+          "period_s": 1.5136156801627647,
+          "response_type": "oscillatory",
+          "settling_time_s": 1.3248728300447608,
+          "stability": "stable",
+          "time_constant_s": 0.3312182075111902,
+          "time_to_double_s": null,
+          "time_to_half_s": 0.22958296668650036
+        }
+      ],
+      "spectral_abscissa": -0.012025222707812387,
+      "stability": "stable",
+      "system_name": "Longitudinal"
+    }
+  },
+  "model_behavior_changed_during_polish": false
+}
